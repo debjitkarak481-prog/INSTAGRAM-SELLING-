@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LATEST NEW VIDEO - CHECKOUT</title>
+    <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #1e293b;
+        }
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 32px 28px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+        .title {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .price-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 22px;
+        }
+        .price {
+            font-size: 38px;
+            font-weight: 900;
+            color: #2563eb;
+            line-height: 1;
+        }
+        .price-sub {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 700;
+            margin-top: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 26px;
+            padding: 0 8px;
+        }
+        .features li {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .features li:last-child {
+            margin-bottom: 0;
+        }
+        .check-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background: #dcfce7;
+            color: #16a34a;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 900;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            text-align: center;
+            font-weight: 800;
+            font-size: 17px;
+            letter-spacing: 0.8px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.45);
+        }
+        .btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .trust-note {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 600;
+            margin-top: 12px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+        .footer-links {
+            border-top: 1px solid #f1f5f9;
+            padding-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .footer-links a {
+            font-size: 10px;
+            font-weight: 700;
+            color: #94a3b8;
+            text-decoration: none;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="badge">DIGITAL ACCESS</div>
+    <h1 class="title">LATEST NEW VIDEO</h1>
+
+    <div class="price-box">
+        <div class="price">₹99</div>
+        <div class="price-sub">ONE-TIME PAYMENT • ALL INCLUSIVE</div>
+    </div>
+
+    <ul class="features">
+        <li><span class="check-icon">✓</span>10 MIN+ FULL VIDEO</li>
+        <li><span class="check-icon">✓</span>LIFETIME ACCESS</li>
+        <li><span class="check-icon">✓</span>INSTANT DELIVERY AFTER PAYMENT</li>
+        <li><span class="check-icon">✓</span>NO EXTRA CHARGES</li>
+    </ul>
+
+    <button id="pay-btn" onclick="startPayment()" class="btn">PAY NOW (₹99)</button>
+    <div class="trust-note">🔒 100% SECURE PAYMENT • INSTANT ACCESS</div>
+
+    <div class="footer-links">
+        <a>TERMS & CONDITIONS</a>
+        <a>REFUND POLICY</a>
+        <a>PRIVACY POLICY</a>
+        <a>CONTACT US</a>
+    </div>
+</div>
+
+<script>
+    const BACKEND_URLS = [
+        "https://YOUR-RENDER-SERVICE.onrender.com",
+        "https://lingering-bread-0d37.rahul9635das.workers.dev"
+    ];
+
+    const cashfree = Cashfree({ mode: "production" });
+
+    async function createOrderWithFallback(payload) {
+        let lastError = null;
+
+        for (const baseUrl of BACKEND_URLS) {
+            if (!baseUrl || baseUrl.includes("YOUR-RENDER-SERVICE")) continue;
+            const cleanUrl = baseUrl.replace(/\/+$/, "");
+
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+                const res = await fetch(`${cleanUrl}/create-order`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
+                });
+
+                clearTimeout(timeoutId);
+                const data = await res.json();
+
+                if (res.ok && data.payment_session_id) {
+                    return data;
+                }
+                lastError = new Error(data.error || data.message || `HTTP ${res.status}`);
+            } catch (err) {
+                lastError = err;
+            }
+        }
+
+        throw lastError || new Error("All backend URLs failed");
+    }
+
+    async function startPayment() {
+        const btn = document.getElementById("pay-btn");
+        btn.disabled = true;
+        btn.innerText = "PROCESSING...";
+
+        try {
+            const data = await createOrderWithFallback({
+                order_amount: 99,
+                customer_phone: "9999999999",
+                customer_email: "customer@example.com"
+            });
+
+            await cashfree.checkout({
+                paymentSessionId: data.payment_session_id,
+                redirectTarget: "_self"
+            });
+        } catch (error) {
+            alert("Payment setup error: " + (error.message || "Try again"));
+            btn.disabled = false;
+            btn.innerText = "PAY NOW (₹99)";
+        }
+    }
+</script>
+
+</body>
+</html>
