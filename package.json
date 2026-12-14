@@ -1,0 +1,13 @@
+{
+  "name": "cashfree-backend",
+  "version": "1.0.0",
+  "description": "Cashfree payment session backend for Render",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
