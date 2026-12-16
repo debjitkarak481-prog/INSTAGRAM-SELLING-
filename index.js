@@ -1,11 +1,15 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+
+// Serve static frontend files (like public/index.html)
+app.use(express.static(path.join(__dirname, "public")));
 
 const CASHFREE_CLIENT_ID = process.env.CASHFREE_CLIENT_ID;
 const CASHFREE_CLIENT_SECRET = process.env.CASHFREE_CLIENT_SECRET;
@@ -14,8 +18,13 @@ const CASHFREE_BASE_URL =
     ? "https://sandbox.cashfree.com/pg/orders"
     : "https://api.cashfree.com/pg/orders";
 
+// Serve index.html on root route, or fallback to status JSON if missing
 app.get("/", (req, res) => {
-  res.json({ status: "ok", service: "cashfree-backend" });
+  res.sendFile(path.join(__dirname, "public", "index.html"), (err) => {
+    if (err) {
+      res.json({ status: "ok", service: "cashfree-backend" });
+    }
+  });
 });
 
 app.post("/create-order", async (req, res) => {
