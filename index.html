@@ -33,7 +33,6 @@
             border: 1px solid #cbd5e1;
         }
 
-        /* Header Section */
         .header {
             background-color: #1e293b;
             color: #ffffff;
@@ -78,7 +77,6 @@
             color: #fecaca;
         }
 
-        /* Instant Delivery Banner */
         .delivery-banner {
             background-color: #dcfce7;
             border-bottom: 1px solid #bbf7d0;
@@ -95,7 +93,6 @@
             gap: 6px;
         }
 
-        /* QR Code Section */
         .qr-section {
             padding: 18px 16px;
             text-align: center;
@@ -164,7 +161,6 @@
             line-height: 1.35;
         }
 
-        /* Payment Options Section (2x2 Soft Grid) */
         .options-section {
             padding: 18px 16px;
         }
@@ -206,7 +202,6 @@
             cursor: not-allowed;
         }
 
-        /* Soft & Calm Button Colors */
         .payment-btn.upi {
             background-color: #eef2ff;
             border-color: #c7d2fe;
@@ -274,7 +269,6 @@
             line-height: 1.2;
         }
 
-        /* Policy Links & Footer */
         .footer-links {
             padding: 12px 10px 8px;
             display: flex;
@@ -312,7 +306,6 @@
 <body>
 
     <div class="checkout-container">
-        <!-- Amount & Expiry Timer Header -->
         <div class="header">
             <h2>TOTAL PAYABLE AMOUNT</h2>
             <div class="amount">₹99.00</div>
@@ -322,13 +315,11 @@
             </div>
         </div>
 
-        <!-- Instant Delivery Notice -->
         <div class="delivery-banner">
             <span>⚡</span>
             <span>INSTANT DELIVERY IMMEDIATELY AFTER PAYMENT</span>
         </div>
 
-        <!-- Center QR Code & Actions -->
         <div class="qr-section">
             <p>SCAN QR WITH ANY UPI APP</p>
             <div class="qr-box">
@@ -365,12 +356,10 @@
             <div class="upi-apps-hint">GPAY • PHONEPE • PAYTM • BHIM • AMAZON PAY</div>
         </div>
 
-        <!-- Payment Methods 2x2 Grid -->
         <div class="options-section">
             <div class="section-title">OR TAP BELOW TO PAY DIRECTLY</div>
 
             <div class="payment-grid">
-                <!-- 1. Pay with any UPI App -->
                 <button type="button" class="payment-btn upi" id="btn-upi" onclick="triggerPayment('upi')">
                     <div class="icon-circle">
                         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -381,7 +370,6 @@
                     <span>GPAY, PHONEPE, PAYTM</span>
                 </button>
 
-                <!-- 2. Card -->
                 <button type="button" class="payment-btn card" id="btn-card" onclick="triggerPayment('card')">
                     <div class="icon-circle">
                         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -393,7 +381,6 @@
                     <span>DEBIT / CREDIT (INR)</span>
                 </button>
 
-                <!-- 3. Wallet -->
                 <button type="button" class="payment-btn wallet" id="btn-wallet" onclick="triggerPayment('wallet')">
                     <div class="icon-circle">
                         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -406,7 +393,6 @@
                     <span>PAYTM, AMAZON, MOBIKWIK</span>
                 </button>
 
-                <!-- 4. Net Banking -->
                 <button type="button" class="payment-btn netbanking" id="btn-netbanking" onclick="triggerPayment('netbanking')">
                     <div class="icon-circle">
                         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -424,7 +410,6 @@
             </div>
         </div>
 
-        <!-- Policy Links & Footer -->
         <div class="footer-links">
             <a>TERMS & CONDITIONS</a>
             <a>REFUND POLICY</a>
@@ -437,7 +422,6 @@
     </div>
 
     <script>
-        // 1. Payment Expiry Countdown (5 minutes)
         let remainingSeconds = 300;
         const countdownEl = document.getElementById("countdown");
         const timerBadgeEl = document.getElementById("timerBadge");
@@ -457,7 +441,6 @@
             countdownEl.textContent = `${mins}:${secs}`;
         }, 1000);
 
-        // 2. Download QR Image
         async function downloadQR() {
             const img = document.getElementById("qrImage");
             try {
@@ -477,7 +460,6 @@
             }
         }
 
-        // 3. Share QR Image / Link
         async function shareQR() {
             const img = document.getElementById("qrImage");
             try {
@@ -507,9 +489,8 @@
             }
         }
 
-        // 4. Cashfree SDK & Backend Integration
         const BACKEND_URLS = [
-            "https://YOUR-RENDER-SERVICE.onrender.com",
+            "https://instagram-selling.onrender.com",
             "https://lingering-bread-0d37.rahul9635das.workers.dev"
         ];
 
