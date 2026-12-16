@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LATEST NEW VIDEO - CHECKOUT</title>
+    <title>FAST & SECURE CHECKOUT</title>
     <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
     <style>
         * {
@@ -11,250 +11,572 @@
             margin: 0;
             padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            text-transform: uppercase;
         }
+
         body {
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-            color: #1e293b;
+            padding: 16px;
         }
-        .card {
+
+        .checkout-container {
+            background-color: #ffffff;
             width: 100%;
-            max-width: 420px;
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 32px 28px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            max-width: 430px;
+            border-radius: 18px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+        }
+
+        /* Header Section */
+        .header {
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 18px 16px;
             text-align: center;
         }
-        .badge {
-            display: inline-block;
-            background: #eff6ff;
-            color: #2563eb;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1px;
-            padding: 6px 12px;
-            border-radius: 20px;
-            margin-bottom: 14px;
-            text-transform: uppercase;
-        }
-        .title {
-            font-size: 24px;
-            font-weight: 800;
-            color: #0f172a;
-            letter-spacing: 0.5px;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-        }
-        .price-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 14px;
-            margin-bottom: 22px;
-        }
-        .price {
-            font-size: 38px;
-            font-weight: 900;
-            color: #2563eb;
-            line-height: 1;
-        }
-        .price-sub {
-            font-size: 11px;
-            color: #64748b;
-            font-weight: 700;
-            margin-top: 6px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .features {
-            list-style: none;
-            text-align: left;
-            margin-bottom: 26px;
-            padding: 0 8px;
-        }
-        .features li {
+
+        .header h2 {
             font-size: 13px;
-            font-weight: 700;
-            color: #334155;
-            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: #cbd5e1;
+            margin-bottom: 4px;
+        }
+
+        .header .amount {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            margin-bottom: 10px;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .timer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: rgba(251, 191, 36, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            color: #fde68a;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+
+        .timer-badge.expired {
+            background-color: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.45);
+            color: #fecaca;
+        }
+
+        /* Instant Delivery Banner */
+        .delivery-banner {
+            background-color: #dcfce7;
+            border-bottom: 1px solid #bbf7d0;
+            color: #166534;
+            padding: 10px 14px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            line-height: 1.35;
             display: flex;
             align-items: center;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
+            justify-content: center;
+            gap: 6px;
         }
-        .features li:last-child {
-            margin-bottom: 0;
+
+        /* QR Code Section */
+        .qr-section {
+            padding: 18px 16px;
+            text-align: center;
+            border-bottom: 2px dashed #cbd5e1;
         }
-        .check-icon {
+
+        .qr-section p {
+            font-size: 14px;
+            color: #0f172a;
+            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .qr-box {
+            display: inline-block;
+            padding: 10px;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            background: #ffffff;
+        }
+
+        .qr-box img {
+            width: 155px;
+            height: 155px;
+            display: block;
+        }
+
+        .qr-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .qr-btn {
+            flex: 1;
+            max-width: 170px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 20px;
-            height: 20px;
-            background: #dcfce7;
-            color: #16a34a;
-            border-radius: 50%;
+            gap: 6px;
+            padding: 11px 12px;
             font-size: 12px;
-            font-weight: 900;
-            margin-right: 12px;
-            flex-shrink: 0;
-        }
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 18px;
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            color: #ffffff;
-            text-align: center;
             font-weight: 800;
-            font-size: 17px;
-            letter-spacing: 0.8px;
-            border: none;
+            letter-spacing: 0.4px;
+            color: #0f172a;
+            background-color: #f8fafc;
+            border: 2px solid #cbd5e1;
             border-radius: 10px;
             cursor: pointer;
-            text-transform: uppercase;
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            transition: all 0.2s ease;
         }
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.45);
+
+        .qr-btn:hover, .qr-btn:active {
+            background-color: #f1f5f9;
+            border-color: #64748b;
         }
-        .btn:disabled {
-            background: #94a3b8;
+
+        .upi-apps-hint {
+            margin-top: 10px;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #475569;
+            letter-spacing: 0.4px;
+            line-height: 1.35;
+        }
+
+        /* Payment Options Section (2x2 Soft Grid) */
+        .options-section {
+            padding: 18px 16px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            letter-spacing: 0.6px;
+            color: #475569;
+            margin-bottom: 12px;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .payment-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px 10px;
+            border-radius: 14px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .payment-btn:active {
+            transform: scale(0.98);
+        }
+
+        .payment-btn:disabled {
+            opacity: 0.6;
             cursor: not-allowed;
-            transform: none;
         }
-        .trust-note {
-            font-size: 11px;
-            color: #64748b;
-            font-weight: 600;
-            margin-top: 12px;
-            margin-bottom: 24px;
-            text-transform: uppercase;
+
+        /* Soft & Calm Button Colors */
+        .payment-btn.upi {
+            background-color: #eef2ff;
+            border-color: #c7d2fe;
+            color: #312e81;
         }
+        .payment-btn.upi:hover {
+            background-color: #e0e7ff;
+            border-color: #818cf8;
+        }
+
+        .payment-btn.card {
+            background-color: #ecfdf5;
+            border-color: #a7f3d0;
+            color: #064e3b;
+        }
+        .payment-btn.card:hover {
+            background-color: #d1fae5;
+            border-color: #34d399;
+        }
+
+        .payment-btn.wallet {
+            background-color: #fff7ed;
+            border-color: #fed7aa;
+            color: #7c2d12;
+        }
+        .payment-btn.wallet:hover {
+            background-color: #ffedd5;
+            border-color: #fb923c;
+        }
+
+        .payment-btn.netbanking {
+            background-color: #f0f9ff;
+            border-color: #bae6fd;
+            color: #0c4a6e;
+        }
+        .payment-btn.netbanking:hover {
+            background-color: #e0f2fe;
+            border-color: #38bdf8;
+        }
+
+        .icon-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+        }
+
+        .payment-btn h4 {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            line-height: 1.25;
+            margin-bottom: 3px;
+        }
+
+        .payment-btn span {
+            font-size: 10.5px;
+            font-weight: 700;
+            opacity: 0.85;
+            line-height: 1.2;
+        }
+
+        /* Policy Links & Footer */
         .footer-links {
-            border-top: 1px solid #f1f5f9;
-            padding-top: 16px;
+            padding: 12px 10px 8px;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 10px;
+            background-color: #f8fafc;
+            border-top: 1px solid #cbd5e1;
         }
+
         .footer-links a {
             font-size: 10px;
             font-weight: 700;
-            color: #94a3b8;
+            color: #64748b;
             text-decoration: none;
-            text-transform: uppercase;
             cursor: pointer;
-            transition: color 0.2s;
         }
+
         .footer-links a:hover {
             color: #2563eb;
+        }
+
+        .footer {
+            background-color: #f8fafc;
+            padding: 8px 12px 14px;
+            text-align: center;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            line-height: 1.4;
+            color: #0f172a;
         }
     </style>
 </head>
 <body>
 
-<div class="card">
-    <div class="badge">DIGITAL ACCESS</div>
-    <h1 class="title">LATEST NEW VIDEO</h1>
+    <div class="checkout-container">
+        <!-- Amount & Expiry Timer Header -->
+        <div class="header">
+            <h2>TOTAL PAYABLE AMOUNT</h2>
+            <div class="amount">₹99.00</div>
+            <div class="timer-badge" id="timerBadge">
+                <span>⏱</span>
+                <span>EXPIRES IN <strong id="countdown">05:00</strong></span>
+            </div>
+        </div>
 
-    <div class="price-box">
-        <div class="price">₹99</div>
-        <div class="price-sub">ONE-TIME PAYMENT • ALL INCLUSIVE</div>
+        <!-- Instant Delivery Notice -->
+        <div class="delivery-banner">
+            <span>⚡</span>
+            <span>INSTANT DELIVERY IMMEDIATELY AFTER PAYMENT</span>
+        </div>
+
+        <!-- Center QR Code & Actions -->
+        <div class="qr-section">
+            <p>SCAN QR WITH ANY UPI APP</p>
+            <div class="qr-box">
+                <img
+                    id="qrImage"
+                    crossorigin="anonymous"
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=demo@upi&pn=Merchant&am=99.00&cu=INR"
+                    alt="UPI QR CODE"
+                >
+            </div>
+
+            <div class="qr-actions">
+                <button type="button" class="qr-btn" onclick="downloadQR()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>DOWNLOAD QR</span>
+                </button>
+
+                <button type="button" class="qr-btn" onclick="shareQR()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    <span>SHARE QR</span>
+                </button>
+            </div>
+
+            <div class="upi-apps-hint">GPAY • PHONEPE • PAYTM • BHIM • AMAZON PAY</div>
+        </div>
+
+        <!-- Payment Methods 2x2 Grid -->
+        <div class="options-section">
+            <div class="section-title">OR TAP BELOW TO PAY DIRECTLY</div>
+
+            <div class="payment-grid">
+                <!-- 1. Pay with any UPI App -->
+                <button type="button" class="payment-btn upi" id="btn-upi" onclick="triggerPayment('upi')">
+                    <div class="icon-circle">
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                        </svg>
+                    </div>
+                    <h4>ANY UPI APP</h4>
+                    <span>GPAY, PHONEPE, PAYTM</span>
+                </button>
+
+                <!-- 2. Card -->
+                <button type="button" class="payment-btn card" id="btn-card" onclick="triggerPayment('card')">
+                    <div class="icon-circle">
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                            <line x1="1" y1="10" x2="23" y2="10"></line>
+                        </svg>
+                    </div>
+                    <h4>CARD</h4>
+                    <span>DEBIT / CREDIT (INR)</span>
+                </button>
+
+                <!-- 3. Wallet -->
+                <button type="button" class="payment-btn wallet" id="btn-wallet" onclick="triggerPayment('wallet')">
+                    <div class="icon-circle">
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 7h-3a2 2 0 0 1-2-2V2"></path>
+                            <path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2H9z"></path>
+                            <path d="M3 7v11a2 2 0 0 0 2 2h11"></path>
+                        </svg>
+                    </div>
+                    <h4>WALLET</h4>
+                    <span>PAYTM, AMAZON, MOBIKWIK</span>
+                </button>
+
+                <!-- 4. Net Banking -->
+                <button type="button" class="payment-btn netbanking" id="btn-netbanking" onclick="triggerPayment('netbanking')">
+                    <div class="icon-circle">
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="3" y1="22" x2="21" y2="22"></line>
+                            <line x1="6" y1="18" x2="6" y2="11"></line>
+                            <line x1="10" y1="18" x2="10" y2="11"></line>
+                            <line x1="14" y1="18" x2="14" y2="11"></line>
+                            <line x1="18" y1="18" x2="18" y2="11"></line>
+                            <polygon points="12 2 20 7 4 7"></polygon>
+                        </svg>
+                    </div>
+                    <h4>NET BANKING</h4>
+                    <span>ALL INDIAN BANKS</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Policy Links & Footer -->
+        <div class="footer-links">
+            <a>TERMS & CONDITIONS</a>
+            <a>REFUND POLICY</a>
+            <a>PRIVACY POLICY</a>
+            <a>CONTACT US</a>
+        </div>
+        <div class="footer">
+            🔒 SAFE & SECURE PAYMENT • AUTOMATIC INSTANT DELIVERY
+        </div>
     </div>
 
-    <ul class="features">
-        <li><span class="check-icon">✓</span>10 MIN+ FULL VIDEO</li>
-        <li><span class="check-icon">✓</span>LIFETIME ACCESS</li>
-        <li><span class="check-icon">✓</span>INSTANT DELIVERY AFTER PAYMENT</li>
-        <li><span class="check-icon">✓</span>NO EXTRA CHARGES</li>
-    </ul>
+    <script>
+        // 1. Payment Expiry Countdown (5 minutes)
+        let remainingSeconds = 300;
+        const countdownEl = document.getElementById("countdown");
+        const timerBadgeEl = document.getElementById("timerBadge");
 
-    <button id="pay-btn" onclick="startPayment()" class="btn">PAY NOW (₹99)</button>
-    <div class="trust-note">🔒 100% SECURE PAYMENT • INSTANT ACCESS</div>
+        const timerInterval = setInterval(() => {
+            if (remainingSeconds <= 0) {
+                clearInterval(timerInterval);
+                countdownEl.textContent = "00:00";
+                timerBadgeEl.classList.add("expired");
+                timerBadgeEl.innerHTML = "<span>⚠</span><span>PAYMENT SESSION EXPIRED</span>";
+                return;
+            }
 
-    <div class="footer-links">
-        <a>TERMS & CONDITIONS</a>
-        <a>REFUND POLICY</a>
-        <a>PRIVACY POLICY</a>
-        <a>CONTACT US</a>
-    </div>
-</div>
+            remainingSeconds--;
+            const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+            const secs = String(remainingSeconds % 60).padStart(2, "0");
+            countdownEl.textContent = `${mins}:${secs}`;
+        }, 1000);
 
-<script>
-    const BACKEND_URLS = [
-        "https://YOUR-RENDER-SERVICE.onrender.com",
-        "https://lingering-bread-0d37.rahul9635das.workers.dev"
-    ];
-
-    const cashfree = Cashfree({ mode: "production" });
-
-    async function createOrderWithFallback(payload) {
-        let lastError = null;
-
-        for (const baseUrl of BACKEND_URLS) {
-            if (!baseUrl || baseUrl.includes("YOUR-RENDER-SERVICE")) continue;
-            const cleanUrl = baseUrl.replace(/\/+$/, "");
-
+        // 2. Download QR Image
+        async function downloadQR() {
+            const img = document.getElementById("qrImage");
             try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 8000);
+                const response = await fetch(img.src, { mode: "cors" });
+                const blob = await response.blob();
+                const url = URL.createObjectURL(blob);
 
-                const res = await fetch(`${cleanUrl}/create-order`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(payload),
-                    signal: controller.signal
-                });
-
-                clearTimeout(timeoutId);
-                const data = await res.json();
-
-                if (res.ok && data.payment_session_id) {
-                    return data;
-                }
-                lastError = new Error(data.error || data.message || `HTTP ${res.status}`);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "PAYMENT-QR.png";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
             } catch (err) {
-                lastError = err;
+                window.open(img.src, "_blank");
             }
         }
 
-        throw lastError || new Error("All backend URLs failed");
-    }
+        // 3. Share QR Image / Link
+        async function shareQR() {
+            const img = document.getElementById("qrImage");
+            try {
+                const response = await fetch(img.src, { mode: "cors" });
+                const blob = await response.blob();
+                const file = new File([blob], "PAYMENT-QR.png", { type: blob.type || "image/png" });
 
-    async function startPayment() {
-        const btn = document.getElementById("pay-btn");
-        btn.disabled = true;
-        btn.innerText = "PROCESSING...";
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        title: "PAYMENT QR CODE",
+                        text: "SCAN THIS QR CODE TO COMPLETE PAYMENT",
+                        files: [file]
+                    });
+                    return;
+                }
+            } catch (err) {}
 
-        try {
-            const data = await createOrderWithFallback({
-                order_amount: 99,
-                customer_phone: "9999999999",
-                customer_email: "customer@example.com"
-            });
-
-            await cashfree.checkout({
-                paymentSessionId: data.payment_session_id,
-                redirectTarget: "_self"
-            });
-        } catch (error) {
-            alert("Payment setup error: " + (error.message || "Try again"));
-            btn.disabled = false;
-            btn.innerText = "PAY NOW (₹99)";
+            if (navigator.share) {
+                await navigator.share({
+                    title: "PAYMENT QR CODE",
+                    text: "SCAN OR OPEN THIS QR CODE TO PAY",
+                    url: img.src
+                });
+            } else if (navigator.clipboard) {
+                await navigator.clipboard.writeText(img.src);
+                alert("QR LINK COPIED!");
+            }
         }
-    }
-</script>
+
+        // 4. Cashfree SDK & Backend Integration
+        const BACKEND_URLS = [
+            "https://YOUR-RENDER-SERVICE.onrender.com",
+            "https://lingering-bread-0d37.rahul9635das.workers.dev"
+        ];
+
+        const cashfree = Cashfree({ mode: "production" });
+
+        async function createOrderWithFallback(payload) {
+            let lastError = null;
+
+            for (const baseUrl of BACKEND_URLS) {
+                if (!baseUrl || baseUrl.includes("YOUR-RENDER-SERVICE")) continue;
+                const cleanUrl = baseUrl.replace(/\/+$/, "");
+
+                try {
+                    const controller = new AbortController();
+                    const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+                    const res = await fetch(`${cleanUrl}/create-order`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload),
+                        signal: controller.signal
+                    });
+
+                    clearTimeout(timeoutId);
+                    const data = await res.json();
+
+                    if (res.ok && data.payment_session_id) {
+                        return data;
+                    }
+                    lastError = new Error(data.error || data.message || `HTTP ${res.status}`);
+                } catch (err) {
+                    lastError = err;
+                }
+            }
+
+            throw lastError || new Error("All backend URLs failed");
+        }
+
+        async function triggerPayment(method) {
+            if (remainingSeconds <= 0) {
+                alert("PAYMENT SESSION EXPIRED. PLEASE REFRESH PAGE.");
+                return;
+            }
+
+            const btn = document.getElementById(`btn-${method}`);
+            const originalHTML = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = "<h4>PROCESSING...</h4>";
+
+            try {
+                const data = await createOrderWithFallback({
+                    order_amount: 99,
+                    customer_phone: "9999999999",
+                    customer_email: "customer@example.com"
+                });
+
+                await cashfree.checkout({
+                    paymentSessionId: data.payment_session_id,
+                    redirectTarget: "_self"
+                });
+            } catch (error) {
+                alert("Payment setup error: " + (error.message || "Try again"));
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+            }
+        }
+    </script>
 
 </body>
 </html>
